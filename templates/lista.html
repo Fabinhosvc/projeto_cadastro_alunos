@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block title %}Lista de Alunos{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Lista de Alunos</h2>
+
+    {% if alunos %}
+        <ul class="list-group shadow-sm">
+            {% for aluno in alunos %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ aluno.nome }}</strong><br>
+                        <small class="text-muted">
+                            Criado em: {{ aluno.criado_em|localtime|date:"d/m/Y H:i" }}
+                        </small>
+                    </div>
+                    <span class="badge bg-primary rounded-pill">
+                        R$ {{ aluno.matricula }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-warning text-center mt-4" role="alert">
+            Nenhum aluno cadastrado.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
